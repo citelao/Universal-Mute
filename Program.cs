@@ -12,6 +12,9 @@ coordinator.MuteStateChanged += (e, args) => {
     }
 };
 
+// We can change mutedness before beginning the call.
+coordinator.NotifyMuted();
+
 Console.WriteLine("Press Enter to 'start' a call. Ctrl-C to exit.");
 Console.ReadLine();
 
@@ -22,6 +25,7 @@ var call = coordinator.RequestNewOutgoingCall("context_link_todo", "Satya Nadell
 
 // The call is active - mark a StartTime.
 call.NotifyCallActive();
+
 Console.WriteLine($"Call - {call.StartTime} {call.CallMedia} {call.ContactName}");
 // Console.WriteLine($"Call - {call.CallMedia} {call.ContactName}");
 
